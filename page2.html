@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Quiet Holi</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(180deg,#1b1b1b,#2b2b2b);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+max-width:700px;
+padding:40px;
+}
+
+
+/* girl illustration */
+
+.girl{
+font-size:120px;
+margin-bottom:2px;
+opacity:0.2;
+}
+.girl{
+margin-bottom:20px;
+}
+
+.girl img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid rgba(255,255,255,0.6);
+box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+/* typing text */
+
+.storyText{
+font-size:1.3rem;
+line-height:1.7;
+min-height:120px;
+color:#e0e0e0;
+}
+
+/* next button */
+
+.nextBtn{
+margin-top:40px;
+padding:12px 30px;
+font-size:1rem;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff4d4d,#ffcc00,#00ccff);
+color:white;
+cursor:pointer;
+opacity:0;
+transition:0.4s;
+}
+
+.nextBtn.show{
+opacity:1;
+transform:scale(1.05);
+}
+
+.nextBtn:hover{
+transform:scale(1.12);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="girl"><img src="pragya.jpg" alt="gamariya"></div>
+
+<p class="storyText" id="text"></p>
+
+<a href="page3.html">
+<button class="nextBtn" id="nextBtn">What happened next?</button>
+</a>
+
+</div>
+<audio autoplay loop>
+<source src="farty.wav" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* story text */
+
+const message = "ek din thi holi. heina or bahar sab holi khel reh the. sab gend masti kr reh the. magar ek londiya but pyari si muh latkaye gumsum baithi thi, phir na chodh bc isse zada bakchodi na likh paungi chii sasur 'what happened next' pr click kr k dekh le aage.";
+
+let i = 0;
+const speed = 40;
+const textElement = document.getElementById("text");
+const button = document.getElementById("nextBtn");
+
+function typeWriter(){
+
+if(i < message.length){
+textElement.innerHTML += message.charAt(i);
+i++;
+setTimeout(typeWriter,speed);
+}
+else{
+button.classList.add("show");
+}
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>

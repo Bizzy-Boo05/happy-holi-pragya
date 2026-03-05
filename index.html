@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>The Holi That Almost Didn’t Happen</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Poppins", sans-serif;
+}
+
+body{
+height:100vh;
+background:#0e0e0e;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+overflow:hidden;
+}
+
+/* container */
+
+.container{
+text-align:center;
+z-index:2;
+}
+
+/* title */
+
+.title{
+font-size:3rem;
+color:#ffcc00;
+margin-bottom:20px;
+}
+
+/* suspense text */
+
+.subtitle{
+font-size:1.2rem;
+color:#cccccc;
+margin-bottom:40px;
+}
+
+/* start button */
+
+.startBtn{
+padding:15px 35px;
+font-size:1rem;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4d4d,#ffcc00,#00ccff);
+color:white;
+cursor:pointer;
+transition:.4s;
+}
+
+.startBtn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+/* floating color particles */
+
+.particle{
+position:absolute;
+width:15px;
+height:15px;
+border-radius:50%;
+opacity:0.7;
+animation:float 8s infinite linear;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-10vh);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">Ek thi gamariya</h1>
+
+<p class="subtitle">
+A tiny story about colors for Pragya.
+</p>
+
+<a href="page2.html">
+<button class="startBtn">Start the Story</button>
+</a>
+
+</div>
+
+<script>
+
+/* create floating color particles */
+
+const colors = ["#ff4d4d","#ffcc00","#00ccff","#66ff66","#ff66cc"];
+
+for(let i=0;i<40;i++){
+
+let particle = document.createElement("div");
+
+particle.classList.add("particle");
+
+particle.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+particle.style.left = Math.random()*100 + "vw";
+
+particle.style.animationDuration = (5 + Math.random()*5) + "s";
+
+document.body.appendChild(particle);
+
+}
+
+</script>
+
+</body>
+
+</html>

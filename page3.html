@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something Changes</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+height:100vh;
+background:#111;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+.container{
+max-width:700px;
+padding:40px;
+z-index:2;
+}
+
+/* story text */
+
+.story{
+font-size:1.4rem;
+line-height:1.6;
+margin-bottom:40px;
+}
+
+/* buttons */
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:25px;
+font-size:1rem;
+cursor:pointer;
+background:linear-gradient(45deg,#ff4d4d,#ffcc00,#00ccff);
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* continue button hidden initially */
+
+.continue{
+margin-top:30px;
+display:none;
+}
+
+/* color splashes */
+
+.splash{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+opacity:0.8;
+animation:pop .6s ease forwards;
+}
+
+@keyframes pop{
+0%{
+transform:scale(0);
+}
+100%{
+transform:scale(1);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<p class="story">
+idk tu ne is baar holi kyu nhi kheli whatever the reasons are idk... but what ik is me bhale na aa paun but what can i do for is this le bc online khel lete hai holi colours bhej rhi meri taraf se happy holi 'dil wala emoji' may u have the best life ahead! meri taraf colours accept kar -infinte times click kr skti-
+</p>
+
+<button onclick="addColor()">Add Some Color</button>
+
+<br>
+
+<a href="page4.html">
+<button class="continue" id="continueBtn">Continue the Story</button>
+</a>
+
+</div>
+
+<script>
+
+const colors=["#ff4d4d","#ffcc00","#00ccff","#66ff66","#ff66cc","#ff884d"];
+
+function addColor(){
+
+for(let i=0;i<8;i++){
+
+let splash=document.createElement("div");
+splash.classList.add("splash");
+
+splash.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+splash.style.left=Math.random()*90+"vw";
+splash.style.top=Math.random()*90+"vh";
+
+document.body.appendChild(splash);
+
+}
+
+/* show next button */
+
+document.getElementById("continueBtn").style.display="inline-block";
+
+}
+
+</script>
+
+</body>
+</html>
